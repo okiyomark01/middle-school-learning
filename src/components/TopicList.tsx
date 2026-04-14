@@ -5,20 +5,19 @@ import { CheckCircle2, Circle, PlayCircle } from 'lucide-react';
 type Props = {
     subject: Subject;
     selectedGrade: number;
-    selectedTerm: number;
     progress: ProgressState;
     onBack: () => void;
     onSelectTopic: (topic: Topic) => void;
 };
 
-export default function TopicList({ subject, selectedGrade, selectedTerm, progress, onSelectTopic }: Props) {
-    const filteredTopics = subject.topics.filter(t => t.grade === selectedGrade && t.term === selectedTerm);
+export default function TopicList({ subject, selectedGrade, progress, onSelectTopic }: Props) {
+    const filteredTopics = subject.topics.filter(t => t.grade === selectedGrade);
 
     return (
         <div className="mlearn-page-container mlearn-topic-list-container">
             <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
         <span style={{ fontSize: '0.875rem', color: '#4b5563', fontWeight: 500, backgroundColor: '#f3f4f6', padding: '0.25rem 0.75rem', borderRadius: '9999px', display: 'inline-block' }}>
-          Grade {selectedGrade} • Term {selectedTerm}
+          Grade {selectedGrade}
         </span>
             </div>
 

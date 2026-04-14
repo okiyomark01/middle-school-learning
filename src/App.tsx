@@ -9,20 +9,18 @@ import type { Subject, Topic } from './types/types';
 import { useProgress } from './utils/progress';
 import LevelSelect from './components/LevelSelect';
 import GradeSelect from './components/GradeSelect';
-import TermSelect from './components/TermSelect';
 import SubjectList from './components/SubjectList';
 import TopicList from './components/TopicList';
 import TopicDetail from './components/TopicDetail';
 import Quiz from './components/Quiz';
 import { ArrowLeft, BookOpen } from 'lucide-react';
 
-type AppState = 'level' | 'grade' | 'term' | 'subjects' | 'topics' | 'learning' | 'quiz';
+type AppState = 'level' | 'grade' | 'subjects' | 'topics' | 'learning' | 'quiz';
 
 export default function App() {
   const [appState, setAppState] = useState<AppState>('level');
   const [selectedLevel, setSelectedLevel] = useState<'upper_primary' | 'junior_secondary' | null>(null);
   const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
-  const [selectedTerm, setSelectedTerm] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
 
@@ -35,11 +33,6 @@ export default function App() {
 
   const handleSelectGrade = (grade: number) => {
     setSelectedGrade(grade);
-    setAppState('term');
-  };
-
-  const handleSelectTerm = (term: number) => {
-    setSelectedTerm(term);
     setAppState('subjects');
   };
 
@@ -69,8 +62,7 @@ export default function App() {
   const handleBack = () => {
     switch (appState) {
       case 'grade': setAppState('level'); break;
-      case 'term': setAppState('grade'); break;
-      case 'subjects': setAppState('term'); break;
+      case 'subjects': setAppState('grade'); break;
       case 'topics': setAppState('subjects'); break;
     }
   };
@@ -78,8 +70,7 @@ export default function App() {
   const getBackText = () => {
     switch (appState) {
       case 'grade': return 'Levels';
-      case 'term': return `Grade ${selectedGrade}`;
-      case 'subjects': return `Term ${selectedTerm}`;
+      case 'subjects': return `Grade ${selectedGrade}`;
       case 'topics': return 'Subjects';
       default: return 'Back';
     }
@@ -97,7 +88,7 @@ export default function App() {
   return (
       <div className="mlearn-app-wrapper">
         <div className="mlearn-app-container">
-          {['level', 'grade', 'term', 'subjects', 'topics'].includes(appState) && (
+          {['level', 'grade', 'subjects', 'topics'].includes(appState) && (
               <header className="mlearn-app-header">
                 <div className="mlearn-app-header-content" style={{ position: 'relative' }}>
                   {appState !== 'level' && (
@@ -131,30 +122,20 @@ export default function App() {
                 />
             )}
 
-            {appState === 'term' && selectedGrade && (
-                <TermSelect
-                    grade={selectedGrade}
-                    onSelect={handleSelectTerm}
+            {appState === 'subjects' && selectedGrade && (
+                <SubjectList
+                    subjects={subjects}
+                    selectedGrade={selectedGrade}
+                    onSelectSubject={handleSelectSubject}
+                    getSubjectProgress={getSubjectProgress}
                     onBack={() => setAppState('grade')}
                 />
             )}
 
-            {appState === 'subjects' && selectedGrade && selectedTerm && (
-                <SubjectList
-                    subjects={subjects}
-                    selectedGrade={selectedGrade}
-                    selectedTerm={selectedTerm}
-                    onSelectSubject={handleSelectSubject}
-                    getSubjectProgress={getSubjectProgress}
-                    onBack={() => setAppState('term')}
-                />
-            )}
-
-            {appState === 'topics' && selectedSubject && selectedGrade && selectedTerm && (
+            {appState === 'topics' && selectedSubject && selectedGrade && (
                 <TopicList
                     subject={selectedSubject}
                     selectedGrade={selectedGrade}
-                    selectedTerm={selectedTerm}
                     progress={progress}
                     onBack={() => setAppState('subjects')}
                     onSelectTopic={handleSelectTopic}
