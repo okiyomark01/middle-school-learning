@@ -36,6 +36,8 @@ export default function TopicDetail({ topic, onBack, onStartQuiz }: Props) {
     }, []);
 
     const handlePlayPause = () => {
+        if (topic.id.startsWith('kiswahili')) return;
+
         if (isPlaying) {
             if (isPaused) {
                 window.speechSynthesis.resume();
@@ -47,7 +49,16 @@ export default function TopicDetail({ topic, onBack, onStartQuiz }: Props) {
         } else {
             window.speechSynthesis.cancel(); // Clear any stuck speech
 
-            const text = extractText(topic.content);
+            const contentText = extractText(topic.content);
+            const textParts = [topic.title];
+            if (topic.description) {
+                textParts.push(topic.description);
+            }
+            if (contentText.trim()) {
+                textParts.push(contentText);
+            }
+            const text = textParts.join('. ');
+
             if (!text.trim()) return;
 
             const utterance = new SpeechSynthesisUtterance(text);
@@ -103,8 +114,11 @@ export default function TopicDetail({ topic, onBack, onStartQuiz }: Props) {
                     animate={{ opacity: 1, y: 0 }}
                     className="mlearn-detail-content-inner"
                 >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', marginBottom: '1.5rem', gap: '0.5rem' }}>
                         <h1 className="mlearn-detail-title" style={{ marginBottom: 0 }}>{topic.title}</h1>
+                        {topic.description && (
+                            <p className="text-gray-600 text-lg">{topic.description}</p>
+                        )}
                     </div>
 
                     <div className="mlearn-detail-prose">
@@ -126,30 +140,32 @@ export default function TopicDetail({ topic, onBack, onStartQuiz }: Props) {
             </div>
 
             {/* Floating Audio Button */}
-            <button
-                onClick={handlePlayPause}
-                style={{
-                    position: 'fixed',
-                    bottom: '2rem',
-                    right: '2rem',
-                    width: '3.5rem',
-                    height: '3.5rem',
-                    borderRadius: '50%',
-                    backgroundColor: isPlaying && !isPaused ? '#2563eb' : '#ffffff',
-                    color: isPlaying && !isPaused ? '#ffffff' : '#2563eb',
-                    border: isPlaying && !isPaused ? 'none' : '1px solid #e5e7eb',
-                    boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    cursor: 'pointer',
-                    zIndex: 50,
-                    transition: 'all 0.2s'
-                }}
-                title={isPlaying && !isPaused ? 'Pause Audio' : isPaused ? 'Resume Audio' : 'Play Audio'}
-            >
-                {isPlaying && !isPaused ? <Pause size={24} /> : <Volume2 size={24} />}
-            </button>
+            {!topic.id.startsWith('kiswahili') && (
+                <button
+                    onClick={handlePlayPause}
+                    style={{
+                        position: 'fixed',
+                        bottom: '2rem',
+                        right: '2rem',
+                        width: '3.5rem',
+                        height: '3.5rem',
+                        borderRadius: '50%',
+                        backgroundColor: isPlaying && !isPaused ? '#2563eb' : '#ffffff',
+                        color: isPlaying && !isPaused ? '#ffffff' : '#2563eb',
+                        border: isPlaying && !isPaused ? 'none' : '1px solid #e5e7eb',
+                        boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        cursor: 'pointer',
+                        zIndex: 50,
+                        transition: 'all 0.2s'
+                    }}
+                    title={isPlaying && !isPaused ? 'Pause Audio' : isPaused ? 'Resume Audio' : 'Play Audio'}
+                >
+                    {isPlaying && !isPaused ? <Pause size={24} /> : <Volume2 size={24} />}
+                </button>
+            )}
         </div>
     );
 }

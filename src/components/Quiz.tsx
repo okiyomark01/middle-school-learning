@@ -288,13 +288,13 @@ export default function Quiz({ topic, onBack, onComplete }: Props) {
               <div className="mlearn-progress-bar-bg">
                 <div
                     className="mlearn-progress-bar-fill"
-                    style={{ width: `${((currentQuestionIndex + 1) / topic.quiz.length) * 100}%`, backgroundColor: '#2563eb' }}
+                    style={{ width: `${(currentQuestionIndex / topic.quiz.length) * 100}%`, backgroundColor: '#2563eb' }}
                 />
               </div>
             </div>
 
             <h2 className="mlearn-quiz-question">
-              <TypewriterText text={question.text} />
+              <TypewriterText text={`${currentQuestionIndex + 1}. ${question.text}`} />
             </h2>
 
             <div className="mlearn-quiz-options">
