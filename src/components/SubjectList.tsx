@@ -5,7 +5,7 @@ type Props = {
     subjects: Subject[];
     selectedGrade: number;
     onSelectSubject: (subject: Subject) => void;
-    getSubjectProgress: (subjectId: string, topics: { id: string }[]) => number;
+    getSubjectProgress: (topics: { id: string }[]) => number;
     onBack: () => void;
 };
 
@@ -31,7 +31,7 @@ export default function SubjectList({ subjects, selectedGrade, onSelectSubject, 
                     {availableSubjects.map((subject, index) => {
                         const Icon = subject.icon;
                         const filteredTopics = subject.topics.filter(t => t.grade === selectedGrade);
-                        const progress = getSubjectProgress(subject.id, filteredTopics);
+                        const progress = getSubjectProgress(filteredTopics);
 
                         return (
                             <motion.button
