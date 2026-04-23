@@ -16,6 +16,7 @@ export type Topic = {
     quiz: Question[];
     grade: number;
     term: number;
+    subTopics?: { id: string; title: string }[];
 };
 
 export type Subject = {

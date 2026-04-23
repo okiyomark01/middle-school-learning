@@ -29,9 +29,9 @@ export function useProgress() {
     }));
   };
 
-  const getSubjectProgress = (_subjectId: string, topics: { id: string }[]) => {
+  const getSubjectProgress = (subjectId: string, topics: { id: string }[]) => {
     if (topics.length === 0) return 0;
-
+    
     const completedCount = topics.filter(t => progress[t.id]?.status === 'completed').length;
     return Math.round((completedCount / topics.length) * 100);
   };

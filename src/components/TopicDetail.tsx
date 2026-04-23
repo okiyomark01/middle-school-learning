@@ -5,6 +5,7 @@ import { ArrowLeft, BookOpen, BrainCircuit, Volume2, Pause } from 'lucide-react'
 
 type Props = {
     topic: Topic;
+    subTopicId?: string | null;
     onBack: () => void;
     onStartQuiz: () => void;
 };
@@ -24,9 +25,20 @@ const extractText = (node: React.ReactNode): string => {
     return '';
 };
 
-export default function TopicDetail({ topic, onBack, onStartQuiz }: Props) {
+export default function TopicDetail({ topic, subTopicId, onBack, onStartQuiz }: Props) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [isPaused, setIsPaused] = useState(false);
+
+    useEffect(() => {
+        if (subTopicId) {
+            setTimeout(() => {
+                const element = document.getElementById(subTopicId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 100);
+        }
+    }, [subTopicId]);
 
     useEffect(() => {
         // Cleanup speech synthesis when component unmounts

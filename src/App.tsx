@@ -4,7 +4,7 @@
  */
 
 import { useState } from 'react';
-import { subjects } from './utils/content';
+import { subjects } from './utils/data';
 import type { Subject, Topic } from './types/types';
 import { useProgress } from './utils/progress';
 import LevelSelect from './components/LevelSelect';
@@ -23,6 +23,7 @@ export default function App() {
   const [selectedGrade, setSelectedGrade] = useState<number | null>(null);
   const [selectedSubject, setSelectedSubject] = useState<Subject | null>(null);
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
+  const [selectedSubTopicId, setSelectedSubTopicId] = useState<string | null>(null);
 
   const { progress, updateProgress, getSubjectProgress } = useProgress();
 
@@ -41,8 +42,9 @@ export default function App() {
     setAppState('topics');
   };
 
-  const handleSelectTopic = (topic: Topic) => {
+  const handleSelectTopic = (topic: Topic, subTopicId?: string) => {
     setSelectedTopic(topic);
+    setSelectedSubTopicId(subTopicId || null);
     setAppState('learning');
     if (progress[topic.id]?.status !== 'completed') {
       updateProgress(topic.id, 'in_progress');
@@ -145,7 +147,11 @@ export default function App() {
             {appState === 'learning' && selectedTopic && (
                 <TopicDetail
                     topic={selectedTopic}
-                    onBack={() => setAppState('topics')}
+                    subTopicId={selectedSubTopicId}
+                    onBack={() => {
+                      setAppState('topics');
+                      setSelectedSubTopicId(null);
+                    }}
                     onStartQuiz={handleStartQuiz}
                 />
             )}
