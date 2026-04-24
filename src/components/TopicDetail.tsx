@@ -30,14 +30,49 @@ export default function TopicDetail({ topic, subTopicId, onBack, onStartQuiz }: 
     const [isPaused, setIsPaused] = useState(false);
 
     useEffect(() => {
+        let element: HTMLElement | null = null;
+        let handleInteraction: (() => void) | null = null;
+        let timeoutId: ReturnType<typeof setTimeout> | null = null;
+
         if (subTopicId) {
             setTimeout(() => {
-                const element = document.getElementById(subTopicId);
+                element = document.getElementById(subTopicId);
                 if (element) {
-                    element.scrollIntoView({ behavior: 'smooth' });
+                    element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    element.classList.add('bg-blue-50', 'ring-1', 'ring-blue-200');
+
+                    handleInteraction = () => {
+                        if (element) {
+                            element.classList.remove('bg-blue-50', 'ring-1', 'ring-blue-200');
+                        }
+                        window.removeEventListener('wheel', handleInteraction!);
+                        window.removeEventListener('touchmove', handleInteraction!);
+                        window.removeEventListener('keydown', handleInteraction!);
+                    };
+
+                    // Wait for smooth scroll to finish before listening to user actions
+                    timeoutId = setTimeout(() => {
+                        window.addEventListener('wheel', handleInteraction!, { passive: true });
+                        window.addEventListener('touchmove', handleInteraction!, { passive: true });
+                        window.addEventListener('keydown', handleInteraction!, { passive: true });
+                    }, 1000);
                 }
             }, 100);
         }
+
+        return () => {
+            if (handleInteraction) {
+                window.removeEventListener('wheel', handleInteraction);
+                window.removeEventListener('touchmove', handleInteraction);
+                window.removeEventListener('keydown', handleInteraction);
+            }
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
+            if (element) {
+                element.classList.remove('bg-blue-50', 'ring-1', 'ring-blue-200');
+            }
+        };
     }, [subTopicId]);
 
     useEffect(() => {

@@ -70,19 +70,24 @@ export default function TopicList({ subject, selectedGrade, progress, onSelectTo
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
                                         transition={{ delay: index * 0.1 + 0.1 }}
-                                        className="pl-24 pr-4 pb-4 mt-[-0.5rem]"
+                                        className="pl-12 sm:pl-24 pr-4 pb-4 mt-[-0.5rem]"
                                     >
                                         {topic.subTopics.map((sub) => (
                                             <button
                                                 key={sub.id}
                                                 onClick={() => onSelectTopic(topic, sub.id)}
-                                                className="w-full text-left py-1.5 flex items-center group"
+                                                className="w-full text-left py-1 group"
                                             >
-                                                <div className="flex-grow flex items-baseline">
-                          <span className="text-[0.95rem] text-gray-700 group-hover:text-blue-700 transition-colors">
-                            {sub.title}
-                          </span>
-                                                    <div className="flex-grow border-b border-dotted border-gray-300 mx-3 relative top-[-0.3rem]"></div>
+                                                <div className="flex w-full items-start">
+                                                    <div className="pt-[0.55rem] mr-2.5 flex-shrink-0">
+                                                        <span className="w-1.5 h-1.5 rounded-full bg-gray-400 block group-hover:bg-blue-600 transition-colors"></span>
+                                                    </div>
+                                                    <div className="flex-grow relative text-left">
+                                                        <div className="absolute left-0 right-0 bottom-[0.4rem] border-b border-dotted border-gray-400 z-0 opacity-70"></div>
+                                                        <span className="text-[0.85rem] md:text-[0.95rem] text-gray-700 group-hover:text-blue-700 transition-colors bg-white pr-2 relative z-10 leading-normal inline">
+                              {sub.title}
+                            </span>
+                                                    </div>
                                                 </div>
                                             </button>
                                         ))}

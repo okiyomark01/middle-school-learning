@@ -1,8 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-cormorant: "Cormorant Garamond", ui-serif, Georgia, serif;
 }
 
 /* Blob Animations for Backgrounds */
@@ -765,8 +766,8 @@
 .mlearn-textbook-chapter {
   font-weight: 700;
   color: #374151;
-  min-width: 2.5rem;
-  font-size: 1.125rem;
+  min-width: 2rem;
+  font-size: 1rem;
   font-family: "Georgia", "Times New Roman", serif;
   margin-top: 0.125rem;
 }
@@ -791,7 +792,7 @@
 }
 
 .mlearn-textbook-title {
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   color: #111827;
   font-family: "Georgia", "Times New Roman", serif;
